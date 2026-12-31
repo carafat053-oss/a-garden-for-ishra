@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#211d42">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="A little New Year's surprise.">
+<title>A Garden for Ishra · 2027</title>
+<link rel="preload" href="assets/twilight.webp" as="image">
+<link rel="preload" href="assets/flowers.webp" as="image">
+<link rel="preload" href="assets/portrait-soft.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="intro">
+<main aria-label="A garden for Ishra">
+<canvas id="garden" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<canvas id="magic" aria-hidden="true"></canvas>
+<audio id="music" preload="auto" loop src="assets/music.m4a"></audio>
+
+<header class="topbar">
+  <div class="season">2027 <span class="tiny-star">✧</span></div>
+  <button class="icon-button sound" id="sound" aria-label="Play music" aria-pressed="false" title="Play music">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="waves" d="M16 9c2 2 2 4 0 6m3-9c4 4 4 8 0 12"/><path class="muted" d="m17 9 5 6m0-6-5 6"/></svg>
+  </button>
+</header>
+
+<section id="intro" class="panel intro active" aria-labelledby="introTitle">
+  <div class="intro-copy">
+    <h1 id="introTitle">A garden for you, Ishra</h1>
+    <button class="primary" id="start">Enter the garden <span>✧</span></button>
+    <small>Turn on sound for the full experience</small>
+  </div>
+</section>
+
+<section class="journey panel" id="journey" aria-live="polite">
+  <div class="journey-caption" id="journeyCaption">A little world, just for you.</div>
+  <button id="skip" class="quiet">Skip to the surprise</button>
+</section>
+
+<section id="reveal" class="panel reveal" aria-labelledby="revealTitle">
+  <div class="portrait-wrap">
+    <div class="portrait-glow"></div>
+    <div class="portrait-frame" id="portraitFrame">
+      <img id="portrait" src="assets/portrait-soft.webp" alt="Ishra" decoding="async">
+    </div>
+    <canvas id="wreath" aria-hidden="true"></canvas>
+    <div class="portrait-star star-one">✦</div><div class="portrait-star star-two">✧</div>
+  </div>
+  <div class="reveal-copy">
+    
+    <h2 id="revealTitle">Happy New Year, Ishra.</h2>
+    <p>May 2027 bring you a thousand reasons to smile.</p>
+    <button id="openSecret" class="primary">A little note for you <span>♡</span></button>
+  </div>
+</section>
+
+<section id="secret" class="panel modal-layer" aria-labelledby="secretTitle">
+  <div class="dialog secret-dialog">
+    <button class="close" id="closeSecret" aria-label="Go back to the garden">×</button>
+    <div class="lock-icon"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="10" y="17" width="20" height="17" rx="4"/><path d="M14 17v-5a6 6 0 0 1 12 0v5m-6 7v4"/><path d="M32 5v6m-3-3h6"/></svg></div>
+    <h2 id="secretTitle">A little secret.</h2>
+    <p>Enter any four digits to discover your note.</p>
+    <form id="pinForm" autocomplete="off">
+      <label class="sr-only" for="pin">Any four digits</label>
+      <div class="pin-wrap">
+        <input id="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" autocomplete="off" aria-describedby="pinHint" required>
+        <div class="pin-slots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <p class="hint" id="pinHint">Any four numbers will work. ♡</p>
+      <button class="primary" type="submit">Reveal your note <span>✦</span></button>
+    </form>
+  </div>
+</section>
+
+<section id="letter" class="panel modal-layer letter-layer" aria-labelledby="letterTitle">
+  <article class="letter-card" id="letterCard" tabindex="-1">
+    <div class="letter-top">
+      <div class="eyebrow">A little wish for 2027</div>
+      <button class="close" id="closeLetter" aria-label="Close note">×</button>
+    </div>
+    <div class="letter-content" id="letterScroll" tabindex="0">
+      <div class="letter-mark">✧</div>
+      <h2 id="letterTitle">Dear Ishra,</h2>
+      <p class="greeting">Happy New Year 2027! ❤️</p>
+      <p>I wanted to start this year by doing something a little different for someone I think is genuinely special.</p>
+      <p>I could have sent you a simple New Year's message. I could have given you a rose or even a bouquet.</p>
+      <p>But then I thought, why give you flowers when I could create an entire garden just for you?</p>
+      <p>So here it is. A little world filled with flowers that never fade, butterflies that never stop dancing, and stars that never stop shining.</p>
+      <p>I hope 2027 brings you endless happiness, peaceful nights, beautiful mornings, unexpected blessings, and everything your heart wishes for.</p>
+      <p>May this year bring you closer to your dreams, give you countless reasons to smile, and surprise you in the most beautiful ways.</p>
+      <p>And if this little surprise made you smile, then it was worth creating.</p>
+      <p class="three-days">365 new days.<br>365 new possibilities.<br>Countless reasons to smile.</p>
+      <p>Here's to a beautiful year ahead.</p>
+      <p>Happy New Year, Ishra! 🌷</p>
+      <p class="last-line">In a garden full of flowers, you'd still be the one I'd notice first.</p>
+      <div class="signature">— Arafat</div>
+      <div class="letter-flourish">✧ &nbsp; ❀ &nbsp; ✧</div>
+    </div>
+    <div class="letter-footer"><button id="backGarden" class="quiet">Back to the garden</button><button id="replayLetter" class="quiet">Replay journey ↻</button></div>
+  </article>
+</section>
+
+<footer class="footer">
+  <button class="quiet replay" id="replay" title="Replay the garden" aria-label="Replay garden"><span>↻</span> Replay</button>
+  <div class="progress" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="footer-space"></div>
+</footer>
+</main>
+<script src="garden.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
